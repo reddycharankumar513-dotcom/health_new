@@ -1,0 +1,6 @@
+{
+  "name": "Bharat HealthConnect",
+  "description": "One Nation. One Connected Healthcare Ecosystem — Unified digital healthcare marketplace, Hospital Management System, Pharmacy & Lab network, and Gemini Multi-Agent Assistant.",
+  "requestFramePermissions": ["microphone", "camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

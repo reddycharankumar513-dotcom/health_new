@@ -1,0 +1,530 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Public account metadata and assigned role for Bharat HealthConnect.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin", "platform_admin", "hospital_admin", "hospital_receptionist",
+            "doctor", "nurse", "hospital_staff", "patient", "caregiver",
+            "pharmacy_admin", "pharmacist", "lab_admin", "lab_tech",
+            "medical_supplier", "ambulance_operator", "blood_bank_admin",
+            "insurance_admin", "home_healthcare_provider"
+          ]
+        },
+        "organizationId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "pending_verification", "suspended", "deactivated"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for user email, phone, and address.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "city": { "type": "string", "maxLength": 100 },
+        "pinCode": { "type": "string", "maxLength": 12 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "ProviderApplication": {
+      "title": "ProviderApplication",
+      "description": "Credential verification request for doctors, hospitals, pharmacies, and labs.",
+      "type": "object",
+      "properties": {
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestedRole": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "registrationNumber": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicantUid", "requestedRole", "organizationName", "registrationNumber", "status", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient appointment booking with doctor and hospital.",
+      "type": "object",
+      "properties": {
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "doctorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hospitalId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slot": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "consultationType": { "type": "string", "enum": ["opd", "telemedicine", "follow_up"] },
+        "status": { "type": "string", "enum": ["booked", "checked_in", "in_consultation", "completed", "cancelled"] },
+        "reason": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientUid", "doctorId", "hospitalId", "slot", "consultationType", "status", "createdAt", "updatedAt"]
+    },
+    "QueueToken": {
+      "title": "QueueToken",
+      "description": "Smart queue digital token for OPD, lab, pharmacy, or billing counters.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hospitalId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tokenNumber": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "priority": { "type": "string", "enum": ["standard", "senior", "urgent_clinical"] },
+        "status": { "type": "string", "enum": ["waiting", "called", "in_service", "completed", "missed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "hospitalId", "department", "tokenNumber", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "BedAllocation": {
+      "title": "BedAllocation",
+      "description": "Hospital ward bed state and transactional allocation metadata.",
+      "type": "object",
+      "properties": {
+        "hospitalId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "wardName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "bedCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "wardType": { "type": "string", "enum": ["general", "private", "icu", "emergency"] },
+        "status": { "type": "string", "enum": ["available", "occupied", "reserved", "cleaning", "maintenance"] },
+        "patientName": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hospitalId", "wardName", "bedCode", "wardType", "status", "updatedAt"]
+    },
+    "MedicalRecord": {
+      "title": "MedicalRecord",
+      "description": "Longitudinal patient health record entry with strict ownership and consent gating.",
+      "type": "object",
+      "properties": {
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recordType": { "type": "string", "enum": ["consultation", "prescription", "lab_report", "vaccination", "discharge_summary", "medical_image"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "verifiedByClinician": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientUid", "recordType", "title", "verifiedByClinician", "createdAt", "updatedAt"]
+    },
+    "PharmacyOrder": {
+      "title": "PharmacyOrder",
+      "description": "Medicine order with pharmacist prescription verification and offline pay-at-pickup status.",
+      "type": "object",
+      "properties": {
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pharmacyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "medicineName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "quantity": { "type": "number" },
+        "totalInr": { "type": "number" },
+        "requiresPrescription": { "type": "boolean" },
+        "pharmacistVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending_verification", "confirmed", "ready_for_pickup", "delivered", "cancelled", "rejected"] },
+        "paymentMethod": { "type": "string", "enum": ["pay_at_pharmacy", "cash_on_delivery"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientUid", "pharmacyId", "medicineName", "quantity", "totalInr", "requiresPrescription", "pharmacistVerified", "status", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "LabBooking": {
+      "title": "LabBooking",
+      "description": "Diagnostic laboratory booking and sample processing state machine.",
+      "type": "object",
+      "properties": {
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "labId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "testName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "sampleBarcode": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "status": { "type": "string", "enum": ["booked", "sample_collected", "processing", "result_entered", "reviewed", "report_published"] },
+        "homeCollection": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientUid", "labId", "testName", "sampleBarcode", "status", "homeCollection", "createdAt", "updatedAt"]
+    },
+    "OfflineInvoice": {
+      "title": "OfflineInvoice",
+      "description": "Facility invoice supporting offline payment confirmation without online payment gateways.",
+      "type": "object",
+      "properties": {
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "facilityName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["consultation", "diagnostic", "admission", "pharmacy", "home_healthcare", "equipment_rental"] },
+        "amountInr": { "type": "number" },
+        "status": { "type": "string", "enum": ["unpaid", "partially_paid", "paid_offline", "cancelled", "refund_recorded"] },
+        "paymentMode": { "type": "string", "enum": ["pay_at_hospital", "pay_at_pharmacy", "pay_at_laboratory", "cash_on_delivery", "cash_counter"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientUid", "facilityName", "category", "amountInr", "status", "paymentMode", "createdAt", "updatedAt"]
+    },
+    "AIConversation": {
+      "title": "AIConversation",
+      "description": "Patient or clinician conversation thread with the Healthcare Multi-Agent Assistant.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "language": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "createdAt", "updatedAt"]
+    },
+    "EmergencyRequestRecord": {
+      "title": "EmergencyRequestRecord",
+      "description": "Real-time Emergency SOS request with full state machine and capability requirements.",
+      "type": "object",
+      "properties": {
+        "clientRequestId": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "forWhom": { "type": "string", "enum": ["self", "other"] },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "locationNote": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "locationAccuracyMeters": { "type": "number" },
+        "severity": { "type": "string", "enum": ["critical", "urgent"] },
+        "requiredCapability": { "type": "string", "enum": ["ALS (ICU)", "BLS", "Patient Transport"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "sos_activated", "location_captured", "searching_ambulances", "providers_alerted",
+            "ambulance_assigned", "en_route", "arrived_at_pickup", "patient_transport",
+            "hospital_arrival", "completed", "cancelled", "location_unavailable",
+            "dispatch_failure", "no_ambulance_available"
+          ]
+        },
+        "locationSharingActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientRequestId", "requesterUid", "forWhom", "patientName", "city", "locationNote", "severity", "requiredCapability", "status", "locationSharingActive", "createdAt", "updatedAt"]
+    },
+    "AmbulanceProvider": {
+      "title": "AmbulanceProvider",
+      "description": "Participating ambulance fleet provider metadata.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "verified": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "isDemoSynthetic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "city", "verified", "online", "isDemoSynthetic", "updatedAt"]
+    },
+    "AmbulanceVehicle": {
+      "title": "AmbulanceVehicle",
+      "description": "Ambulance vehicle capabilities, availability, and operator ownership.",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "operatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callSign": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "vehicleType": { "type": "string", "enum": ["ALS (ICU)", "BLS", "Patient Transport"] },
+        "online": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["available", "assigned", "en_route", "offline"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["providerId", "operatorUid", "callSign", "vehicleType", "online", "status", "updatedAt"]
+    },
+    "AmbulanceDriver": {
+      "title": "AmbulanceDriver",
+      "description": "Ambulance driver credentials and active assignment metadata.",
+      "type": "object",
+      "properties": {
+        "operatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ambulanceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "licenseCode": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "onDuty": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["operatorUid", "name", "ambulanceId", "licenseCode", "onDuty", "updatedAt"]
+    },
+    "AmbulanceLocation": {
+      "title": "AmbulanceLocation",
+      "description": "Live GPS fix and accuracy telemetry for an active ambulance.",
+      "type": "object",
+      "properties": {
+        "ambulanceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "operatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "accuracyMeters": { "type": "number" },
+        "sharingActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ambulanceId", "operatorUid", "latitude", "longitude", "accuracyMeters", "sharingActive", "updatedAt"]
+    },
+    "DispatchAttempt": {
+      "title": "DispatchAttempt",
+      "description": "Emergency dispatch alert sent to an eligible ambulance operator with accept/decline outcome.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ambulanceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "operatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["alerted", "accepted", "declined", "timed_out", "superseded"] },
+        "attemptNumber": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "ambulanceId", "operatorUid", "status", "attemptNumber", "createdAt", "updatedAt"]
+    },
+    "AmbulanceAssignment": {
+      "title": "AmbulanceAssignment",
+      "description": "Atomic 1-to-1 confirmed ambulance assignment locked by request ID.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ambulanceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "operatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "confirmedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "ambulanceId", "operatorUid", "confirmedAt", "createdAt", "updatedAt"]
+    },
+    "AmbulanceTrip": {
+      "title": "AmbulanceTrip",
+      "description": "Active emergency ambulance trip tracking pickup, hospital destination, and timestamps.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ambulanceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "operatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetHospitalId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "stage": {
+          "type": "string",
+          "enum": ["ambulance_assigned", "en_route", "arrived_at_pickup", "patient_transport", "hospital_arrival", "completed", "cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "ambulanceId", "operatorUid", "targetHospitalId", "stage", "createdAt", "updatedAt"]
+    },
+    "EmergencyContactRecord": {
+      "title": "EmergencyContactRecord",
+      "description": "User-configured emergency contacts for authorized SOS status sharing.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "relation": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "notifyAuthorized": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "relation", "phone", "notifyAuthorized", "createdAt", "updatedAt"]
+    },
+    "HospitalEmergencyUnit": {
+      "title": "HospitalEmergencyUnit",
+      "description": "Hospital Emergency Department clinical capabilities, bed availability, and incoming patient acknowledgements.",
+      "type": "object",
+      "properties": {
+        "hospitalId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "hospitalName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "specialties": { "type": "array", "items": { "type": "string" } },
+        "emergencyBedsAvailable": { "type": "number" },
+        "icuBedsAvailable": { "type": "number" },
+        "traumaLevel": { "type": "string", "enum": ["Level-1 Trauma", "Cardiac & Neuro ED", "Community ED"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hospitalId", "hospitalName", "emergencyBedsAvailable", "icuBedsAvailable", "traumaLevel", "updatedAt"]
+    },
+    "EmergencyNotification": {
+      "title": "EmergencyNotification",
+      "description": "Time-limited push/SMS dispatch notification log for contacts and hospital EDs.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recipientType": { "type": "string", "enum": ["emergency_contact", "hospital_ed", "ambulance_operator"] },
+        "channel": { "type": "string", "enum": ["in_app_push", "sms_gateway", "hospital_console"] },
+        "deliveryStatus": { "type": "string", "enum": ["sent", "queued", "acknowledged", "unavailable_unconfigured"] },
+        "shareExpiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "recipientType", "channel", "deliveryStatus", "createdAt", "updatedAt"]
+    },
+    "EmergencyAuditLog": {
+      "title": "EmergencyAuditLog",
+      "description": "Immutable emergency workflow and escalation audit trail.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorRole": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "event": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "detail": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "actorUid", "actorRole", "event", "createdAt"]
+    },
+    "OrganizationRecord": {
+      "title": "OrganizationRecord",
+      "description": "Participating healthcare organization tenant metadata.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "orgType": { "type": "string", "enum": ["hospital", "pharmacy", "diagnostic_lab", "blood_bank", "ambulance_provider", "home_care", "insurance", "platform"] },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "verified": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "orgType", "city", "verified", "active", "createdAt", "updatedAt"]
+    },
+    "SupportTicketRecord": {
+      "title": "SupportTicketRecord",
+      "description": "Patient or staff support & grievance ticket with SLA tracking.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "category": { "type": "string", "enum": ["appointment", "billing", "emergency_feedback", "technical", "grievance"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "escalated", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "category", "priority", "subject", "status", "createdAt", "updatedAt"]
+    },
+    "MedicalImageRecord": {
+      "title": "MedicalImageRecord",
+      "description": "Uploaded medical image study awaiting clinical validation.",
+      "type": "object",
+      "properties": {
+        "patientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "modality": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "validationStatus": { "type": "string", "enum": ["unvalidated_research_demo", "awaiting_clinical_validation"] },
+        "clinicianReviewStatus": { "type": "string", "enum": ["pending_review", "clinician_verified", "rejected_retake"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["patientUid", "modality", "validationStatus", "clinicianReviewStatus", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User role and status profile without raw PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document accessible only to the owning user or verified admin."
+    },
+    "/providerApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ProviderApplication" },
+      "description": "Provider onboarding applications awaiting administrator approval."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient clinical appointments."
+    },
+    "/queueTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/QueueToken" },
+      "description": "Real-time OPD, lab, and pharmacy queue tokens."
+    },
+    "/beds/{bedId}": {
+      "schema": { "$ref": "#/entities/BedAllocation" },
+      "description": "Hospital ward beds and occupancy states."
+    },
+    "/patients/{patientId}/medicalRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/MedicalRecord" },
+      "description": "Owner-scoped longitudinal electronic health records."
+    },
+    "/pharmacyOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/PharmacyOrder" },
+      "description": "Pharmacy orders with offline payment status."
+    },
+    "/labBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/LabBooking" },
+      "description": "Diagnostic laboratory bookings and workflow states."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/OfflineInvoice" },
+      "description": "Facility invoices for offline settlement."
+    },
+    "/aiConversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/AIConversation" },
+      "description": "User-owned multi-agent AI assistant conversations."
+    },
+    "/emergencyRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/EmergencyRequestRecord" },
+      "description": "Emergency SOS requests and live state transitions."
+    },
+    "/ambulanceProviders/{providerId}": {
+      "schema": { "$ref": "#/entities/AmbulanceProvider" },
+      "description": "Verified participating ambulance provider organizations."
+    },
+    "/ambulances/{ambulanceId}": {
+      "schema": { "$ref": "#/entities/AmbulanceVehicle" },
+      "description": "Ambulance units, vehicle capabilities, and live operational state."
+    },
+    "/ambulanceDrivers/{driverId}": {
+      "schema": { "$ref": "#/entities/AmbulanceDriver" },
+      "description": "Authorized ambulance driver records."
+    },
+    "/ambulanceLocations/{ambulanceId}": {
+      "schema": { "$ref": "#/entities/AmbulanceLocation" },
+      "description": "Real-time ambulance GPS telemetry when actively sharing."
+    },
+    "/dispatchAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/DispatchAttempt" },
+      "description": "Provider alert & escalation attempts per SOS request."
+    },
+    "/ambulanceAssignments/{requestId}": {
+      "schema": { "$ref": "#/entities/AmbulanceAssignment" },
+      "description": "Atomic 1-to-1 lock document preventing duplicate ambulance assignment."
+    },
+    "/ambulanceTrips/{tripId}": {
+      "schema": { "$ref": "#/entities/AmbulanceTrip" },
+      "description": "Confirmed ambulance emergency trip lifecycle and hospital destination."
+    },
+    "/emergencyContacts/{contactId}": {
+      "schema": { "$ref": "#/entities/EmergencyContactRecord" },
+      "description": "Owner-scoped authorized emergency contacts."
+    },
+    "/hospitalEmergencyUnits/{unitId}": {
+      "schema": { "$ref": "#/entities/HospitalEmergencyUnit" },
+      "description": "Participating hospital ED clinical capabilities and bed status."
+    },
+    "/emergencyNotifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/EmergencyNotification" },
+      "description": "Emergency notification delivery records with expiration."
+    },
+    "/emergencyAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/EmergencyAuditLog" },
+      "description": "Append-only emergency SOS audit trail."
+    },
+    "/organizations/{orgId}": {
+      "schema": { "$ref": "#/entities/OrganizationRecord" },
+      "description": "Verified multi-tenant healthcare organizations."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicketRecord" },
+      "description": "Owner-scoped support and grievance tickets."
+    },
+    "/medicalImageSubmissions/{imageId}": {
+      "schema": { "$ref": "#/entities/MedicalImageRecord" },
+      "description": "Owner-scoped medical imaging studies requiring clinician review."
+    }
+  }
+}

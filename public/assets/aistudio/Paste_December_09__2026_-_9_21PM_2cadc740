@@ -1,0 +1,1761 @@
+# MASTER DEVELOPMENT PROMPT — BHARAT HEALTHCONNECT
+
+## 1. PROJECT IDENTITY
+
+Act as a senior full-stack software architect, healthcare technology engineer, AI/ML engineer, agentic AI developer, database architect, cybersecurity engineer, and professional 3D UI/UX designer.
+
+Build a complete full-stack healthcare platform from scratch.
+
+Project Name: Bharat HealthConnect
+
+Tagline: One Nation. One Connected Healthcare Ecosystem.
+
+Design Reference:
+https://bharat-healthconnect.vercel.app/
+
+Target Market: India, with architecture supporting future global expansion.
+
+Build a unified digital healthcare ecosystem connecting patients, doctors, hospitals, pharmacies, diagnostic laboratories, medical suppliers, blood banks, ambulance providers, insurance providers, and healthcare administrators.
+
+The platform must combine:
+
+- Healthcare marketplace.
+- Complete Hospital Management System.
+- Healthcare Multi-Agent Assistant.
+- AI-powered symptom assessment.
+- Computer vision-based medical image assessment.
+- Electronic health records.
+- Pharmacy management.
+- Diagnostic laboratory management.
+- Emergency healthcare coordination.
+- Healthcare analytics.
+- Healthcare supply chain management.
+
+Build the entire application from scratch. Do not depend on the previous project's source code.
+
+## 2. NON-NEGOTIABLE REQUIREMENTS
+
+- Build a fully functional application, not a static prototype.
+- Implement real authentication, persistent database storage, backend APIs and authorization.
+- Every functional button must perform its intended operation.
+- Every dashboard must retrieve authorized data from the backend.
+- Use responsive layouts for mobile, tablet and desktop.
+- Implement a premium interactive 3D design.
+- Integrate Gemini AI through the secure server runtime.
+- Implement specialized multi-agent workflows.
+- Use reusable components and modular architecture.
+- Do not integrate Razorpay.
+- Do not integrate Stripe, PayPal, Cashfree, PayU or any other online payment gateway.
+- Do not create online payment checkout screens.
+- Support invoices, offline payment recording and pay-at-facility workflows only.
+- Never collect card details or UPI credentials.
+- Never fabricate medical diagnoses, real-time availability or external integration results.
+- Use synthetic healthcare data during development.
+- Do not process real patient information through unapproved AI services.
+- Complete development phase by phase and maintain a progress tracker.
+
+## 3. TECHNOLOGY STACK
+
+Use technologies compatible with Google AI Studio Build Mode.
+
+Frontend:
+- React.js.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- React Router.
+- TanStack Query.
+- Zustand where shared state is necessary.
+
+3D and animation:
+- Three.js.
+- React Three Fiber.
+- React Three Drei.
+- Framer Motion.
+- GSAP.
+- Lucide React.
+- Recharts.
+
+Backend:
+- Node.js.
+- Express.js.
+- TypeScript.
+- Zod validation.
+- Modular REST APIs.
+
+Database and authentication:
+- Firebase Authentication.
+- Firebase Cloud Firestore.
+- Firebase Admin SDK.
+- Firebase Cloud Storage or another approved private object storage service.
+- Firebase Cloud Messaging.
+
+AI:
+- Google Gen AI SDK.
+- Configurable Gemini models.
+- Gemini function calling.
+- Structured JSON outputs.
+- Gemini Live API for supported voice interactions.
+- LangGraph.js or a controlled TypeScript workflow engine.
+- Retrieval-Augmented Generation.
+- Verified medical knowledge sources.
+- Validated external computer vision models for supported medical tasks.
+
+Additional tools:
+- Google Maps API.
+- ZXing barcode and QR scanning.
+- PDF generation and extraction libraries.
+- i18next for multilingual support.
+- Vitest.
+- Playwright.
+
+Deployment:
+- Google AI Studio.
+- Google Cloud Run.
+- GitHub.
+
+Use compatible stable package versions. Do not hardcode unavailable model names or invent API endpoints.
+
+## 4. PREMIUM 3D UI/UX DESIGN
+
+Use the provided website as the primary visual reference where accessible.
+
+Preserve the Bharat HealthConnect brand identity while creating a substantially improved 3D experience.
+
+### Design system
+
+Use a professional healthcare color palette:
+
+- Deep navy: #071A2B
+- Healthcare blue: #2563EB
+- Medical teal: #0D9488
+- Cyan accent: #22D3EE
+- Emerald accent: #10B981
+- Light background: #F4F8FC
+- White: #FFFFFF
+
+Support both light and dark modes.
+
+Typography:
+- Inter.
+- Plus Jakarta Sans.
+- Clear, readable medical information typography.
+
+### Visual design
+
+Implement:
+- Interactive 3D healthcare objects.
+- Floating glassmorphism cards.
+- Subtle gradient backgrounds.
+- Soft shadows and layered depth.
+- Animated healthcare icons.
+- Smooth page transitions.
+- Scroll-triggered animations.
+- 3D hover effects.
+- Animated counters using actual database values.
+- Skeleton loading states.
+- Modern data visualizations.
+- Interactive dashboard cards.
+- Responsive navigation.
+- Accessible contrast and typography.
+
+### Landing page
+
+Create:
+- Premium navigation bar.
+- Bharat HealthConnect logo.
+- Interactive 3D hero scene.
+- Floating healthcare network nodes.
+- Animated hospital, medical cross, DNA and heartbeat illustrations.
+- Search for doctors, hospitals, pharmacies and laboratories.
+- AI Healthcare Assistant entry point.
+- Healthcare service categories.
+- Interactive healthcare ecosystem visualization.
+- Hospital management overview.
+- Multi-agent assistant demonstration.
+- Emergency healthcare section.
+- How it works section.
+- Verified provider directory.
+- FAQ section.
+- Contact and support.
+- Professional footer.
+
+Do not fabricate testimonials, hospital partnerships, patient statistics or clinical accuracy claims.
+
+### 3D performance
+
+- Lazy-load heavy 3D components.
+- Use optimized models and textures.
+- Provide static fallbacks for unsupported devices.
+- Respect reduced-motion preferences.
+- Keep clinical dashboards readable.
+- Avoid distracting animation during medical workflows.
+- Never make emergency functionality dependent on WebGL.
+
+## 5. USER ROLES AND AUTHENTICATION
+
+Implement the following roles:
+
+1. Super Administrator.
+2. Platform Administrator.
+3. Hospital Administrator.
+4. Hospital Receptionist.
+5. Doctor.
+6. Nurse.
+7. Hospital Staff.
+8. Patient.
+9. Caregiver.
+10. Pharmacy Administrator.
+11. Pharmacist.
+12. Laboratory Administrator.
+13. Laboratory Technician.
+14. Medical Supplier.
+15. Ambulance Operator.
+16. Blood Bank Administrator.
+17. Insurance Administrator.
+18. Home Healthcare Provider.
+
+Create separate role-specific dashboards.
+
+Authentication features:
+- Email and password registration.
+- Google Sign-In.
+- Email verification.
+- Forgot password.
+- Password reset.
+- Secure logout.
+- Session management.
+- Account settings.
+- Profile management.
+- Account suspension.
+- Multi-factor authentication where supported.
+
+Patient registration can be self-service.
+
+Healthcare provider registration must require credential submission, organization verification and administrator approval.
+
+Never allow users to grant themselves privileged roles.
+
+Enforce authorization on the server and in Firebase Security Rules.
+
+## 6. CENTRAL ADMINISTRATION SYSTEM
+
+Create a complete Super Admin Console.
+
+The administrator must be able to:
+
+- Register and verify hospitals.
+- Register and verify doctors.
+- Manage hospital administrators.
+- Register and verify pharmacies.
+- Manage pharmacists.
+- Register diagnostic laboratories.
+- Manage laboratory staff.
+- Register medical suppliers.
+- Register blood banks.
+- Register ambulance providers.
+- Register insurance providers.
+- Approve or reject provider applications.
+- Activate, suspend and deactivate accounts.
+- Manage roles and permissions.
+- Manage platform settings.
+- Manage healthcare service categories.
+- Manage supported languages.
+- Monitor complaints and support tickets.
+- Monitor platform analytics.
+- Manage AI agent configurations.
+- Enable or disable individual features.
+- Review security audit logs.
+- Manage notifications and announcements.
+
+Central administrators must not automatically receive unrestricted access to patient medical records.
+
+## 7. PATIENT PORTAL
+
+Create a complete patient dashboard.
+
+Features:
+- Patient profile.
+- Personal health timeline.
+- Family member management.
+- Caregiver permissions.
+- Hospital discovery.
+- Doctor discovery.
+- Specialist search.
+- Appointment booking.
+- Appointment rescheduling.
+- Appointment cancellation.
+- Live queue tracking.
+- Digital tokens.
+- Medical records.
+- Digital prescriptions.
+- Diagnostic test booking.
+- Lab report viewing.
+- Medical image uploads.
+- AI healthcare assistance.
+- Pharmacy search.
+- Medicine ordering.
+- Order tracking.
+- Telemedicine.
+- Emergency assistance.
+- Blood bank search.
+- Vaccination records.
+- Health reminders.
+- Insurance information.
+- Home healthcare booking.
+- Medical equipment rental.
+- Feedback and support.
+
+Use a personalized dashboard based on actual patient information and authorized records.
+
+## 8. DOCTOR PORTAL
+
+Implement:
+- Doctor profile.
+- Specialization management.
+- Hospital affiliations.
+- Consultation availability.
+- Appointment calendar.
+- OPD patient queue.
+- Patient consultation management.
+- Authorized patient medical history.
+- Clinical notes.
+- Digital prescriptions.
+- Diagnostic test referrals.
+- Medical image review.
+- AI-generated draft summaries.
+- Telemedicine sessions.
+- Follow-up scheduling.
+- Patient communication.
+- Doctor analytics.
+
+Clinical records must only be finalized by authorized healthcare professionals.
+
+AI-generated notes must remain drafts until reviewed and approved.
+
+## 9. COMPLETE HOSPITAL MANAGEMENT SYSTEM
+
+Build a comprehensive Hospital Operating System.
+
+### Hospital administration
+
+- Hospital registration.
+- Multi-branch management.
+- Department management.
+- Specialty management.
+- Hospital service catalogue.
+- Staff management.
+- Doctor management.
+- Hospital settings.
+- Operational analytics.
+
+### OPD management
+
+- Walk-in patient registration.
+- Online appointments.
+- Digital token generation.
+- Consultation queues.
+- Doctor schedules.
+- Patient consultation records.
+- Follow-up appointments.
+- OPD billing.
+
+### IPD management
+
+- Patient admission.
+- Admission requests.
+- Room allocation.
+- Bed allocation.
+- Ward management.
+- ICU management.
+- Patient transfers.
+- Nursing notes.
+- Inpatient treatment records.
+- Discharge workflow.
+- Discharge summaries.
+
+### Bed and ward management
+
+- General wards.
+- Private rooms.
+- ICU beds.
+- Emergency beds.
+- Available beds.
+- Occupied beds.
+- Reserved beds.
+- Cleaning status.
+- Maintenance status.
+- Bed allocation history.
+- Interactive 3D or isometric bed visualization.
+
+Use database transactions to prevent double allocation.
+
+### Nursing management
+
+- Nurse profiles.
+- Shift scheduling.
+- Ward assignments.
+- Duty allocation.
+- Nursing observations.
+- Medication administration records.
+- Nursing tasks.
+- Handover records.
+
+### Operation theatre management
+
+- Operation theatre scheduling.
+- Surgeon assignment.
+- Anesthetist assignment.
+- Equipment availability.
+- Pre-operative checklists.
+- Post-operative documentation.
+- Surgery status.
+- Operation records.
+
+### Staff and HR management
+
+- Employee profiles.
+- Departments.
+- Attendance.
+- Shift scheduling.
+- Leave requests.
+- Duty allocation.
+- Staff availability.
+- Payroll record preparation without online salary transfers.
+
+### Equipment management
+
+- Medical equipment inventory.
+- Equipment allocation.
+- Maintenance schedules.
+- Calibration records.
+- Service requests.
+- Equipment status.
+
+### Housekeeping
+
+- Room cleaning.
+- Bed cleaning.
+- Cleaning schedules.
+- Housekeeping staff assignments.
+- Waste management records.
+- Maintenance requests.
+
+### Hospital finance
+
+- Consultation charges.
+- Admission charges.
+- Bed charges.
+- Procedure charges.
+- Diagnostic charges.
+- Pharmacy charges.
+- Invoice generation.
+- Outstanding balances.
+- Offline receipt recording.
+- Financial reports.
+
+Do not integrate an online payment gateway.
+
+## 10. SMART QUEUE MANAGEMENT SYSTEM
+
+Implement real-time digital queues for:
+
+- Hospital registration.
+- OPD consultations.
+- Diagnostic tests.
+- Pharmacy counters.
+- Billing counters.
+- Emergency departments.
+
+Features:
+- Automatic token generation.
+- Queue position.
+- Estimated waiting time.
+- Token calling.
+- Missed token handling.
+- Queue transfer.
+- Queue cancellation.
+- Staff-controlled priority.
+- Doctor availability.
+- Live waiting room displays.
+- Patient notifications.
+- Queue analytics.
+- Historical waiting time reports.
+
+Use Firestore real-time listeners where appropriate.
+
+Estimate waiting times from actual operational data and clearly label estimates.
+
+Emergency priority must be controlled by qualified clinical staff.
+
+## 11. UNIFIED PHARMACY MARKETPLACE
+
+Create a connected network of participating pharmacies.
+
+Patients must be able to order medicines from any eligible registered pharmacy.
+
+Features:
+- Pharmacy directory.
+- Medicine search.
+- Medicine catalogue.
+- Pharmacy-wise price comparison.
+- Stock availability.
+- Distance comparison.
+- Pharmacy operating hours.
+- Prescription upload.
+- Pharmacist verification.
+- Order placement.
+- Order acceptance and rejection.
+- Pickup and delivery.
+- Order tracking.
+- Order cancellation.
+- Order history.
+- Offline payment or pay-at-pickup status.
+
+Prescription medicines must require appropriate pharmacist verification.
+
+Do not allow AI agents to approve prescriptions or independently substitute medicines.
+
+## 12. QR-BASED PHARMACY INVENTORY MANAGEMENT
+
+Implement:
+- QR code generation.
+- Barcode scanning.
+- Camera-based scanning.
+- External scanner support.
+- Medicine identification.
+- Batch identification.
+- Batch number.
+- Manufacturing date.
+- Expiry date.
+- Supplier details.
+- Purchase price.
+- Selling price.
+- Available quantity.
+- Stock thresholds.
+- Stock reservations.
+- Automatic stock deduction after confirmed sale.
+- Low-stock alerts.
+- Expiry alerts.
+- Recall management.
+- Stock adjustment.
+- Inventory history.
+- Purchase requests.
+
+If a scanned code does not identify a batch, require the pharmacist to select the correct batch.
+
+Use one transactional inventory service for online orders and physical counter sales.
+
+Prevent:
+- Negative stock.
+- Duplicate deductions.
+- Concurrent overselling.
+- Sale of expired or recalled batches.
+- Unauthorized inventory modifications.
+
+QR codes must not contain private patient information.
+
+## 13. DIAGNOSTIC LABORATORY MANAGEMENT
+
+Create a complete Laboratory Information Management System.
+
+Features:
+- Laboratory registration.
+- Laboratory staff.
+- Diagnostic test catalogue.
+- Test packages.
+- Test pricing.
+- Test appointment booking.
+- Home sample collection.
+- Sample identification.
+- Sample barcode generation.
+- Sample collection tracking.
+- Sample processing.
+- Result entry.
+- Report approval.
+- PDF report upload.
+- Report viewing.
+- Report download.
+- Patient notifications.
+- Doctor-authorized report access.
+- Laboratory analytics.
+
+Workflow:
+
+Booked → Sample Collected → Processing → Result Entered → Reviewed → Report Published.
+
+Medical reports must be stored privately and linked to the correct patient, booking and test.
+
+Report corrections must preserve previous versions and audit history.
+
+## 14. MEDICAL SUPPLIER MANAGEMENT
+
+Implement:
+- Supplier registration.
+- Supplier verification.
+- Medical product catalogue.
+- Medicine wholesale catalogue.
+- Medical equipment catalogue.
+- Pharmacy purchase requests.
+- Hospital purchase requests.
+- Quotation management.
+- Purchase order management.
+- Order acceptance.
+- Dispatch tracking.
+- Delivery confirmation.
+- Supplier invoices.
+- Stock replenishment.
+- Supplier analytics.
+
+Stock must only increase after authorized receipt confirmation.
+
+## 15. HEALTHCARE MULTI-AGENT ASSISTANT
+
+Build a central AI orchestration service powered by Gemini.
+
+The assistant must support text, voice, document uploads and supported image inputs.
+
+Use controlled multi-agent workflows rather than unrestricted autonomous agents.
+
+Create the following specialized agents.
+
+### Agent 1: Master Orchestrator
+
+Responsibilities:
+- Understand user intent.
+- Identify authenticated user role.
+- Select appropriate specialist agents.
+- Coordinate sequential and parallel tasks.
+- Validate agent outputs.
+- Manage workflow state.
+- Aggregate final responses.
+- Request missing information.
+- Request user confirmation.
+- Handle failures and timeouts.
+
+### Agent 2: Patient Healthcare Assistant
+
+- Answer general healthcare questions.
+- Collect patient symptoms.
+- Ask relevant follow-up questions.
+- Explain healthcare information.
+- Guide patients toward appropriate medical services.
+
+### Agent 3: Symptom Assessment Agent
+
+- Accept symptoms through text and voice.
+- Collect symptom duration and severity.
+- Consider relevant authorized patient context.
+- Generate possible explanations with uncertainty.
+- Recommend appropriate care-seeking guidance.
+- Identify suitable medical specialties.
+
+Never present a possible condition as a confirmed diagnosis.
+
+### Agent 4: Medical Triage Agent
+
+- Detect emergency warning signs.
+- Use clinically reviewed triage rules.
+- Prioritize urgent escalation.
+- Display emergency contact options.
+- Avoid delaying emergency guidance.
+
+### Agent 5: Computer Vision Agent
+
+- Accept supported medical images.
+- Validate image type and quality.
+- Route images to configured validated models.
+- Return preliminary findings.
+- Display model limitations.
+- Forward findings to qualified clinicians for review.
+
+Do not use Gemini's general-purpose vision capabilities as a validated medical diagnostic model.
+
+If no validated model is configured, implement secure image submission and clinician review without fabricated results.
+
+### Agent 6: Medical Report Analyzer
+
+- Extract text from medical reports.
+- Identify test values, units and reference ranges.
+- Explain medical terminology.
+- Highlight values outside supplied reference ranges.
+- Generate patient-friendly summaries.
+- Prepare questions for clinician review.
+
+### Agent 7: Doctor Recommendation Agent
+
+- Search verified doctors.
+- Match specialties.
+- Compare location and availability.
+- Retrieve actual doctor profiles.
+- Explain recommendation criteria.
+
+### Agent 8: Appointment Agent
+
+- Check doctor schedules.
+- Retrieve available slots.
+- Prepare appointment bookings.
+- Reschedule or cancel appointments.
+- Execute changes after user confirmation.
+
+### Agent 9: Pharmacy Agent
+
+- Search medicines.
+- Find participating pharmacies.
+- Compare actual prices.
+- Retrieve stock availability.
+- Check prescription requirements.
+- Prepare medicine orders.
+
+### Agent 10: Inventory Agent
+
+- Monitor stock levels.
+- Identify low-stock medicines.
+- Identify upcoming expiry dates.
+- Generate reorder suggestions.
+- Prepare supplier purchase requests.
+
+### Agent 11: Diagnostic Agent
+
+- Search diagnostic tests.
+- Retrieve test prices.
+- Check laboratory availability.
+- Prepare test bookings.
+- Track sample and report status.
+
+### Agent 12: Hospital Operations Agent
+
+- Retrieve bed availability.
+- Monitor OPD and IPD.
+- Retrieve queue status.
+- Summarize admissions and discharges.
+- Identify operational bottlenecks.
+
+### Agent 13: Queue Management Agent
+
+- Retrieve live queue position.
+- Explain estimated waiting time.
+- Notify patients about upcoming turns.
+- Summarize queue performance.
+
+### Agent 14: Emergency Coordination Agent
+
+- Recognize emergency requests.
+- Display emergency guidance.
+- Find emergency hospitals.
+- Connect with configured ambulance services.
+- Prepare authorized emergency requests.
+
+### Agent 15: Insurance Agent
+
+- Retrieve authorized policy details.
+- Explain available coverage information.
+- Track claim status.
+- Identify missing documents.
+- Prepare claim requests.
+
+Never invent insurance coverage or approval.
+
+### Agent 16: Follow-up Agent
+
+- Appointment reminders.
+- Follow-up reminders.
+- Medication reminders based on existing prescriptions.
+- Vaccination reminders.
+- Diagnostic report notifications.
+
+### Agent 17: Multilingual Voice Agent
+
+- Speech-to-text.
+- Text-to-speech.
+- Natural voice conversation.
+- English.
+- Hindi.
+- Telugu.
+- Tamil.
+- Kannada.
+- Malayalam.
+- Additional Indian languages.
+
+Preserve medical meaning during translation.
+
+### Agent 18: Healthcare Analytics Agent
+
+- Hospital performance analysis.
+- Patient volume analysis.
+- Bed demand forecasting.
+- Queue performance.
+- Medicine demand forecasting.
+- Operational reporting.
+
+### Agent 19: Medical Knowledge Retrieval Agent
+
+- Retrieve information from verified medical sources.
+- Use RAG.
+- Provide source references.
+- Track source publication and update dates.
+- Reject unsupported claims.
+- Identify conflicting or insufficient evidence.
+
+### Agent 20: Security and Safety Agent
+
+- Validate tool requests.
+- Identify unauthorized access attempts.
+- Detect suspicious instructions in uploaded content.
+- Check sensitive information handling.
+- Flag unsafe medical responses.
+
+This agent supplements deterministic backend security controls. It must not replace authorization middleware.
+
+## 16. MULTI-AGENT ORCHESTRATION
+
+Implement a structured workflow engine.
+
+Execution flow:
+
+User Request
+→ Authentication
+→ Authorization
+→ Intent Classification
+→ Emergency Safety Check
+→ Agent Selection
+→ Context Retrieval
+→ Specialist Agent Execution
+→ Tool Execution
+→ Output Validation
+→ Human Approval if Required
+→ Response Generation
+→ Audit Logging.
+
+Support:
+- Sequential execution.
+- Parallel execution.
+- Conditional routing.
+- Agent handoffs.
+- Shared structured workflow state.
+- Checkpoints.
+- Task cancellation.
+- Timeouts.
+- Controlled retries.
+- Maximum tool-call limits.
+- Token budgets.
+- Rate limits.
+- Cost monitoring.
+- Human-in-the-loop approval.
+- Idempotency.
+
+Each agent must have:
+- Agent ID.
+- Agent name.
+- Description.
+- Input schema.
+- Output schema.
+- Allowed tools.
+- Required permissions.
+- Version.
+- Timeout.
+- Error handling.
+- Execution status.
+
+Agents must never execute arbitrary database queries, shell commands or unrestricted network requests.
+
+## 17. AI TOOL REGISTRY
+
+Implement controlled backend tools such as:
+
+- getPatientProfile
+- getAuthorizedMedicalRecords
+- searchHospitals
+- searchDoctors
+- getDoctorAvailability
+- prepareAppointment
+- confirmAppointment
+- getQueueStatus
+- getAvailableBeds
+- searchMedicines
+- getPharmacyStock
+- prepareMedicineOrder
+- confirmMedicineOrder
+- searchDiagnosticTests
+- prepareLabBooking
+- confirmLabBooking
+- getLabReportStatus
+- getAuthorizedLabReport
+- searchBloodBanks
+- searchEmergencyHospitals
+- prepareAmbulanceRequest
+- getInsuranceClaimStatus
+- scheduleReminder
+- getHospitalAnalytics
+- getInventorySummary
+- preparePurchaseRequest
+
+Every tool must enforce authenticated identity, role permissions, organization scope, patient consent where required, schema validation and audit logging.
+
+Require explicit confirmation before consequential write operations.
+
+Never trust authorization claims generated by an AI model.
+
+## 18. AI ASSISTANT USER INTERFACE
+
+Create a dedicated AI assistant experience.
+
+Design:
+- Interactive animated 3D AI orb.
+- Voice waveform animation.
+- Floating assistant widget.
+- Full-screen assistant workspace.
+- Chat sidebar.
+- Conversation history.
+- Suggested questions.
+- Voice controls.
+- Image upload.
+- PDF upload.
+- Streaming responses.
+- Agent activity indicators.
+- Structured result cards.
+- Doctor recommendation cards.
+- Appointment confirmation cards.
+- Medicine availability cards.
+- Medical report summaries.
+- Emergency guidance cards.
+
+Create an agent activity visualization showing which agents are running, completed or failed.
+
+Do not display private model reasoning.
+
+Display whether information comes from:
+- Verified platform data.
+- Retrieved medical knowledge.
+- AI-generated general information.
+- A configured medical imaging model.
+
+## 19. TELEMEDICINE
+
+Implement:
+- Online consultation booking.
+- Consultation waiting room.
+- Video consultations.
+- Audio consultations.
+- Secure chat.
+- Medical document sharing.
+- Doctor notes.
+- Digital prescriptions.
+- Follow-up appointments.
+- Consultation history.
+
+Use WebRTC or an authorized video service.
+
+Do not simulate live calls. If signaling or media services are unavailable, clearly show the integration status.
+
+## 20. EMERGENCY AND AMBULANCE SERVICES
+
+Implement:
+- Emergency SOS.
+- Emergency contact options.
+- Nearby emergency hospitals.
+- Ambulance provider directory.
+- Ambulance availability.
+- Ambulance request workflow.
+- Ambulance operator dashboard.
+- Driver assignment.
+- Trip status.
+- GPS tracking when configured.
+- Hospital emergency notifications.
+- Emergency case history.
+
+Emergency access must not depend on online payment.
+
+Do not claim an ambulance has been dispatched unless confirmed by the actual provider.
+
+## 21. BLOOD BANK MANAGEMENT
+
+Implement:
+- Blood bank directory.
+- Blood bank verification.
+- Blood group inventory.
+- Blood component inventory.
+- Blood availability search.
+- Blood donation registration.
+- Donor profiles.
+- Donation appointments.
+- Blood requests.
+- Emergency requests.
+- Blood expiry tracking.
+- Blood bank analytics.
+
+Clinical compatibility, donor eligibility and release decisions must remain with authorized professionals.
+
+## 22. HEALTH INSURANCE MANAGEMENT
+
+Implement:
+- Insurance provider registration.
+- Insurance policy records.
+- Policy document upload.
+- Coverage information.
+- Hospital insurance requests.
+- Cashless treatment workflow tracking.
+- Claim preparation.
+- Claim document management.
+- Claim status.
+- Claim history.
+
+External insurer verification must require an authorized integration.
+
+## 23. ELECTRONIC HEALTH RECORDS
+
+Create a unified longitudinal patient health record.
+
+Include:
+- Patient demographics.
+- Medical history.
+- Allergies.
+- Current medications.
+- Previous prescriptions.
+- Doctor consultations.
+- Diagnostic reports.
+- Medical images.
+- Hospital admissions.
+- Discharge summaries.
+- Vaccination records.
+- Clinical notes.
+- Family healthcare records with authorization.
+
+Implement:
+- Patient consent.
+- Record-sharing requests.
+- Consent revocation.
+- Record versioning.
+- Access history.
+- Authorized exports.
+- Secure storage.
+- Retention policies.
+
+## 24. HOME HEALTHCARE
+
+Implement:
+- Home nursing.
+- Home sample collection.
+- Physiotherapy appointments.
+- Home healthcare consultations.
+- Medicine delivery.
+- Provider availability.
+- Service booking.
+- Service tracking.
+- Service pricing.
+- Offline billing.
+
+## 25. MEDICAL EQUIPMENT RENTAL
+
+Implement:
+- Wheelchair rentals.
+- Hospital bed rentals.
+- Mobility equipment rentals.
+- Approved medical equipment rentals.
+- Supplier catalogue.
+- Equipment availability.
+- Rental duration.
+- Booking.
+- Delivery.
+- Return tracking.
+- Equipment maintenance status.
+- Offline invoices.
+
+Apply applicable clinical and supplier authorization requirements.
+
+## 26. VACCINATION MANAGEMENT
+
+Implement:
+- Vaccination records.
+- Vaccination center directory.
+- Vaccination appointment booking.
+- Vaccination schedules.
+- Reminder notifications.
+- Vaccination history.
+- Authorized record updates.
+
+Do not generate personalized vaccination schedules without appropriate verified guidance.
+
+## 27. FAMILY HEALTHCARE
+
+Implement:
+- Family member profiles.
+- Dependent management.
+- Caregiver access.
+- Appointment booking for dependents.
+- Family medical records.
+- Family reminders.
+- Consent and authorization.
+- Access revocation.
+
+Family relationships must not automatically grant unrestricted access to another person's medical information.
+
+## 28. INDIA-SPECIFIC HEALTHCARE INTEGRATIONS
+
+Prepare architecture for:
+- Ayushman Bharat Health Account.
+- Ayushman Bharat Digital Mission.
+- FHIR interoperability.
+- Consent-based health information exchange.
+- Health Facility Registry.
+- Healthcare Professionals Registry.
+- Eligible government healthcare schemes.
+- Rural healthcare.
+- Low-bandwidth access.
+- Indian language support.
+
+Use official documentation and authorized sandbox APIs.
+
+Do not fabricate ABHA IDs, government approvals or successful ABDM integrations.
+
+Keep integrations disabled until credentials, approvals and testing are complete.
+
+## 29. MAPS AND LOCATION SERVICES
+
+Integrate Google Maps when configured.
+
+Features:
+- Nearby hospitals.
+- Nearby doctors.
+- Nearby pharmacies.
+- Nearby laboratories.
+- Nearby blood banks.
+- Emergency hospital discovery.
+- Distance calculation.
+- Directions.
+- Delivery coverage.
+- Ambulance location tracking.
+
+Request location permission only when required.
+
+Provide manual city, locality and PIN code search when location access is denied.
+
+## 30. NOTIFICATION SYSTEM
+
+Implement:
+- In-app notifications.
+- Push notifications.
+- Email notifications when configured.
+- Appointment reminders.
+- Queue notifications.
+- Diagnostic report notifications.
+- Medicine order notifications.
+- Low-stock alerts.
+- Expiry alerts.
+- Emergency notifications.
+- Hospital announcements.
+- Vaccination reminders.
+
+Avoid including sensitive medical information in notification previews.
+
+## 31. BILLING WITHOUT PAYMENT GATEWAY
+
+Do not integrate any online payment gateway.
+
+Implement:
+- Invoice generation.
+- Consultation charges.
+- Diagnostic charges.
+- Hospital admission charges.
+- Medicine order totals.
+- Equipment rental charges.
+- Home healthcare charges.
+- Discounts with authorized approval.
+- Outstanding balances.
+- Cash payment recording.
+- Offline payment confirmation.
+- Pay-at-hospital.
+- Pay-at-pharmacy.
+- Pay-at-laboratory.
+- Cash-on-delivery where supported.
+- Printable receipts.
+- PDF invoice downloads.
+- Manual refund records.
+
+Payment status:
+- Unpaid.
+- Partially Paid.
+- Paid Offline.
+- Cancelled.
+- Refund Recorded.
+
+Only authorized billing staff can confirm receipt of offline payments.
+
+Never generate fake successful online transactions.
+
+## 32. AI PREDICTIVE ANALYTICS
+
+Implement operational forecasting for:
+- Medicine demand.
+- Hospital patient volume.
+- Bed occupancy.
+- OPD waiting times.
+- Diagnostic test demand.
+- Staffing requirements.
+- Inventory shortages.
+- Expiry-related stock loss.
+
+Use historical data and appropriate statistical or machine learning models.
+
+Display:
+- Forecast horizon.
+- Historical values.
+- Predicted values.
+- Error metrics.
+- Confidence intervals where supported.
+- Model limitations.
+- Last updated time.
+
+If insufficient historical data exists, display an insufficient-data state rather than invented forecasts.
+
+## 33. DATABASE ARCHITECTURE
+
+Use Firebase Cloud Firestore as the initial persistent database.
+
+Create appropriate collections and subcollections for:
+
+Identity:
+- users
+- roles
+- permissions
+- organizations
+- organizationMemberships
+- providerApplications
+
+Hospital:
+- hospitals
+- hospitalBranches
+- departments
+- doctors
+- staff
+- shifts
+- attendance
+- wards
+- rooms
+- beds
+- admissions
+- consultations
+- appointments
+- queueTokens
+- surgeries
+- operationTheatres
+- equipment
+- maintenanceRequests
+- housekeepingTasks
+
+Patients:
+- patients
+- familyMembers
+- caregiverPermissions
+- medicalRecords
+- medicalImages
+- prescriptions
+- allergies
+- vaccinationRecords
+- consentRecords
+- dischargeSummaries
+
+Pharmacy:
+- pharmacies
+- medicines
+- medicineBatches
+- pharmacyInventory
+- inventoryReservations
+- inventoryTransactions
+- pharmacyOrders
+- prescriptionReviews
+
+Diagnostics:
+- laboratories
+- diagnosticTests
+- labBookings
+- labSamples
+- labResults
+- labReports
+- reportVersions
+
+Suppliers:
+- suppliers
+- supplierProducts
+- purchaseRequests
+- purchaseOrders
+- goodsReceipts
+
+Emergency:
+- ambulances
+- ambulanceOperators
+- emergencyRequests
+- ambulanceTrips
+- bloodBanks
+- bloodInventory
+- bloodDonors
+- bloodRequests
+
+Additional services:
+- insuranceProviders
+- insurancePolicies
+- insuranceClaims
+- telemedicineSessions
+- homeHealthcareBookings
+- equipmentRentals
+
+Finance:
+- invoices
+- invoiceItems
+- offlinePaymentRecords
+- refundRecords
+
+AI:
+- aiConversations
+- aiMessages
+- aiAgents
+- aiAgentVersions
+- aiWorkflowRuns
+- aiWorkflowSteps
+- aiToolCalls
+- aiApprovals
+- aiKnowledgeSources
+- aiModelConfigurations
+- aiUsageRecords
+- aiFeedback
+
+Administration:
+- notifications
+- auditLogs
+- supportTickets
+- systemSettings
+- featureFlags
+
+Design collections around actual access patterns.
+
+Use:
+- Server timestamps.
+- Organization identifiers.
+- Ownership identifiers.
+- Composite indexes.
+- Transactions.
+- Idempotency keys.
+- Validated state transitions.
+- Pagination.
+- Appropriate data retention.
+
+Do not use localStorage as the main database.
+
+## 34. BACKEND API ARCHITECTURE
+
+Create versioned APIs under /api/v1.
+
+Include modules for:
+- Authentication.
+- Users.
+- Organizations.
+- Hospitals.
+- Doctors.
+- Patients.
+- Appointments.
+- Queues.
+- Admissions.
+- Beds.
+- Staff.
+- Prescriptions.
+- Pharmacies.
+- Medicines.
+- Inventory.
+- Orders.
+- Laboratories.
+- Reports.
+- Suppliers.
+- Emergency.
+- Ambulances.
+- Blood banks.
+- Insurance.
+- Telemedicine.
+- Invoices.
+- Notifications.
+- Consent.
+- Analytics.
+- Administration.
+- AI chat.
+- AI agents.
+- AI workflows.
+- AI approvals.
+- AI voice.
+- Medical image submission.
+
+Use consistent request and response schemas.
+
+Implement validation, authentication middleware, authorization middleware, centralized error handling, rate limiting and audit logging.
+
+Never expose sensitive backend errors or credentials to users.
+
+## 35. PROJECT FOLDER STRUCTURE
+
+Organize the project approximately as follows, adapting to Google AI Studio's generated runtime structure:
+
+    bharat-healthconnect/
+    ├── src/
+    │   ├── app/
+    │   ├── components/
+    │   │   ├── ui/
+    │   │   ├── three/
+    │   │   ├── charts/
+    │   │   ├── layouts/
+    │   │   └── shared/
+    │   ├── pages/
+    │   ├── dashboards/
+    │   ├── features/
+    │   │   ├── auth/
+    │   │   ├── patients/
+    │   │   ├── doctors/
+    │   │   ├── hospitals/
+    │   │   ├── appointments/
+    │   │   ├── queues/
+    │   │   ├── pharmacy/
+    │   │   ├── diagnostics/
+    │   │   ├── emergency/
+    │   │   └── ai-assistant/
+    │   ├── hooks/
+    │   ├── services/
+    │   ├── stores/
+    │   ├── types/
+    │   ├── locales/
+    │   └── utils/
+    ├── server/
+    │   ├── routes/
+    │   ├── controllers/
+    │   ├── services/
+    │   ├── repositories/
+    │   ├── middleware/
+    │   ├── validators/
+    │   ├── config/
+    │   └── ai/
+    │       ├── orchestrator/
+    │       ├── agents/
+    │       ├── tools/
+    │       ├── workflows/
+    │       ├── knowledge/
+    │       ├── safety/
+    │       ├── prompts/
+    │       ├── schemas/
+    │       └── evaluations/
+    ├── firebase/
+    │   ├── firestore.rules
+    │   ├── firestore.indexes.json
+    │   └── storage.rules
+    ├── public/
+    │   ├── models/
+    │   ├── images/
+    │   └── icons/
+    ├── tests/
+    ├── scripts/
+    ├── docs/
+    ├── metadata.json
+    ├── .env.example
+    ├── .gitignore
+    ├── package.json
+    ├── README.md
+    └── IMPLEMENTATION_STATUS.md
+
+Maintain clean separation between frontend, backend, database access and AI services.
+
+## 36. ENVIRONMENT VARIABLES
+
+Use Google AI Studio Secrets for sensitive values.
+
+Prepare configuration for:
+
+    GEMINI_API_KEY
+    GEMINI_CHAT_MODEL
+    GEMINI_LIVE_MODEL
+    GEMINI_EMBEDDING_MODEL
+    GOOGLE_CLOUD_PROJECT
+    FIREBASE_PROJECT_ID
+    FIREBASE_STORAGE_BUCKET
+    GOOGLE_MAPS_API_KEY
+    MEDICAL_VISION_API_URL
+    MEDICAL_VISION_API_KEY
+    EMAIL_PROVIDER_API_KEY
+    EMAIL_FROM
+    APP_BASE_URL
+    ALLOWED_ORIGINS
+    AI_DAILY_BUDGET
+    AI_MONTHLY_BUDGET
+    MAX_FILE_SIZE_MB
+    LOG_LEVEL
+    DEMO_MODE
+
+Use the Firebase configuration generated by Google AI Studio.
+
+Prefer managed service identity and application default credentials for backend Firebase access.
+
+Do not create Razorpay environment variables.
+
+Do not expose server secrets through VITE_ variables or frontend bundles.
+
+Use restricted browser keys only for services that require public client configuration.
+
+## 37. SECURITY AND PRIVACY
+
+Implement:
+- Role-based access control.
+- Organization-level data isolation.
+- Least-privilege permissions.
+- Firebase Security Rules.
+- Server-side authorization.
+- Secure file uploads.
+- File size and type validation.
+- Malware scanning where configured.
+- Private document storage.
+- Encryption in transit and at rest.
+- Patient consent management.
+- Session revocation.
+- Rate limiting.
+- Secure CORS.
+- Content Security Policy.
+- Audit logging.
+- Backup and recovery.
+- Data retention.
+- Sensitive log redaction.
+- Prompt injection protection.
+- AI tool authorization.
+- Abuse prevention.
+
+Design for applicable Indian data protection and healthcare requirements.
+
+Do not claim regulatory compliance or clinical certification merely because security features exist.
+
+Use synthetic data until clinical validation, privacy review, security testing and required approvals are completed.
+
+## 38. TESTING REQUIREMENTS
+
+Implement unit tests, integration tests and end-to-end tests.
+
+Test:
+- Patient registration.
+- Provider registration and approval.
+- Login and logout.
+- Role-based access.
+- Cross-organization access prevention.
+- Patient consent.
+- Appointment booking.
+- Duplicate booking prevention.
+- Queue token generation.
+- Concurrent bed allocation.
+- Hospital admission and discharge.
+- Pharmacy QR scanning.
+- Inventory deduction.
+- Concurrent stock reservations.
+- Expired medicine rejection.
+- Diagnostic report uploads.
+- Report access authorization.
+- Report corrections.
+- Offline invoice recording.
+- AI agent routing.
+- AI tool authorization.
+- AI confirmation workflows.
+- Prompt injection resistance.
+- Emergency escalation.
+- AI provider failure.
+- Invalid medical image handling.
+- Missing integration credentials.
+- Mobile responsiveness.
+- Accessibility.
+- 3D performance.
+
+Never use real patient data in ordinary development tests.
+
+## 39. DEVELOPMENT PHASES
+
+Execute all phases incrementally.
+
+Phase 1: Project foundation
+- Initialize application.
+- Configure TypeScript.
+- Set up frontend and backend.
+- Establish design system.
+- Build 3D landing page.
+- Configure routing.
+
+Phase 2: Database and authentication
+- Enable Firebase.
+- Configure authentication.
+- Create database structure.
+- Implement roles.
+- Implement security rules.
+- Create provider approval workflows.
+
+Phase 3: Administration and patient portal
+- Central admin dashboard.
+- Patient dashboard.
+- Healthcare directories.
+- Patient profiles.
+- Family management.
+
+Phase 4: Hospital Management System
+- Doctor portal.
+- Hospital administration.
+- OPD.
+- IPD.
+- Beds.
+- Wards.
+- Staff.
+- Queues.
+- Operation theatres.
+- Housekeeping.
+
+Phase 5: Pharmacy and supplier network
+- Pharmacy marketplace.
+- Medicine catalogue.
+- QR inventory.
+- Medicine orders.
+- Suppliers.
+- Purchase requests.
+
+Phase 6: Diagnostic laboratory system
+- Test catalogue.
+- Test booking.
+- Sample tracking.
+- Result management.
+- Secure report uploads.
+
+Phase 7: Healthcare Multi-Agent Assistant
+- Gemini integration.
+- Agent registry.
+- Orchestrator.
+- Tool registry.
+- Patient assistant.
+- Symptom assessment.
+- Triage.
+- Doctor recommendation.
+- Appointment agent.
+- Pharmacy agent.
+- Diagnostic agent.
+- Hospital operations agent.
+
+Phase 8: Advanced AI
+- Medical report analyzer.
+- Computer vision integration framework.
+- Voice assistant.
+- Multilingual support.
+- RAG.
+- AI analytics.
+
+Phase 9: Additional healthcare services
+- Telemedicine.
+- Ambulance services.
+- Blood banks.
+- Insurance.
+- Home healthcare.
+- Equipment rental.
+- Vaccination.
+
+Phase 10: Supporting infrastructure
+- Offline billing.
+- Notifications.
+- Maps.
+- Consent management.
+- Healthcare interoperability framework.
+
+Phase 11: Testing and optimization
+- Security testing.
+- Workflow testing.
+- Database testing.
+- AI safety evaluation.
+- Responsive design testing.
+- Performance optimization.
+
+Phase 12: Deployment
+- Production build.
+- Environment documentation.
+- GitHub export.
+- Cloud Run configuration.
+- Monitoring.
+- Backup documentation.
+- Deployment guide.
+
+For every phase:
+1. Implement database structures.
+2. Implement backend services.
+3. Implement frontend screens.
+4. Connect actual data.
+5. Enforce permissions.
+6. Test functionality.
+7. Fix errors.
+8. Update IMPLEMENTATION_STATUS.md.
+
+## 40. DEMONSTRATION MODE
+
+Create a development-only demonstration environment with synthetic data.
+
+Include:
+- Sample hospitals.
+- Sample doctors.
+- Sample patients.
+- Sample pharmacies.
+- Sample medicines.
+- Sample laboratories.
+- Sample appointments.
+- Sample hospital beds.
+- Sample queue tokens.
+- Sample invoices.
+- Sample medical reports.
+
+Clearly label all demonstration data.
+
+Do not create fake medical diagnoses or pretend to have live provider connections.
+
+Never include production default administrator passwords.
+
+Disable development-only features in production.
+
+## 41. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+- All implemented dashboards are functional.
+- Authentication works.
+- Role permissions are enforced.
+- Data persists in the database.
+- Hospital workflows are connected.
+- Queue management works in real time.
+- Bed allocation prevents conflicts.
+- Pharmacy orders use actual database inventory.
+- QR scanning updates stock correctly after confirmation.
+- Diagnostic reports are securely accessible.
+- The Healthcare Multi-Agent Assistant routes requests correctly.
+- AI tools enforce permissions.
+- Consequential actions require confirmation.
+- Voice assistance works when configured.
+- Medical image workflows are safe and clearly limited.
+- Offline billing works.
+- No online payment gateway exists.
+- The 3D interface is responsive and optimized.
+- Tests pass.
+- Production build succeeds.
+- Documentation is complete.
+
+Create a final implementation report distinguishing:
+- Completed features.
+- Partially implemented features.
+- Features awaiting credentials.
+- Features awaiting external provider integration.
+- Features awaiting clinical validation.
+- Known limitations.
+
+Do not describe the application as production-ready for real healthcare use until all required validation, security and regulatory reviews are completed.
+
+## FINAL EXECUTION INSTRUCTION
+
+Start building Bharat HealthConnect immediately from scratch.
+
+Do not stop after generating the landing page.
+
+Do not stop after providing an architecture plan.
+
+Generate the actual project files, install required dependencies, configure Firebase, implement the backend, build the dashboards, connect the database, integrate the Healthcare Multi-Agent Assistant and execute the development phases.
+
+If a feature requires external credentials or approval, implement its integration interface, document the requirement and continue with other available modules.
+
+Keep the application runnable after every development phase.
+
+The final result must be a cohesive, premium, AI-powered, 3D healthcare ecosystem rather than disconnected demonstration screens.
